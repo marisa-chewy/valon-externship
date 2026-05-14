@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valon Externship</title>
+  <meta name="description" content="A three-day in-person program for high school and college students who already build, hosted at Valon in New York.">
+  <style>
+    @font-face {
+      font-family: "Season Serif";
+      src: url("https://valon.ai/_next/static/media/SeasonSerif_Regular-s.p.7c8fbf7c.woff") format("woff");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "KMR Melange Grotesk";
+      src: url("https://valon.ai/_next/static/media/KMRMelangeGrotesk_Regular-s.p.ed91ceec.woff") format("woff");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Geist Mono";
+      src: url("https://valon.ai/_next/static/media/GeistMono_Regular-s.p.f83ebbcf.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --white: #ffffff;
+      --base-100: #f8f6f3;
+      --base-200: #ece4dd;
+      --base-300: #dcd2c6;
+      --base-700: #4a402c;
+      --base-800: #31231b;
+      --base-950: #231810;
+      --gold-500: #e19614;
+      --gold-600: #be7e10;
+      --ink-80: rgba(35, 24, 16, 0.8);
+      --ink-60: rgba(35, 24, 16, 0.6);
+      --ink-40: rgba(35, 24, 16, 0.4);
+      --ink-20: rgba(35, 24, 16, 0.2);
+      --ink-10: rgba(35, 24, 16, 0.1);
+      --ink-05: rgba(35, 24, 16, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--base-950);
+      background: var(--white);
+      font-family: "KMR Melange Grotesk", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--base-950);
+      outline-offset: 2px;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .container {
+      width: min(100% - 128px, 1300px);
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 32px;
+      padding: 24px 0;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo img {
+      width: 76px;
+      height: auto;
+      display: block;
+    }
+
+    .hero {
+      position: relative;
+      padding: 96px 0 112px;
+      background:
+        radial-gradient(140% 90% at 50% 100%, #eed5ae 0%, #fdfcf9 50%, #f8f6f3 80%);
+      border-top: 1px solid var(--ink-10);
+      border-bottom: 1px solid var(--ink-10);
+    }
+
+    .hero-content {
+      max-width: 860px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--ink-40);
+      font-family: "Geist Mono", monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h1,
+    h2 {
+      font-family: "Season Serif", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: 68px;
+      line-height: 68px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 52px;
+      line-height: 58px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin-top: 24px;
+      color: var(--ink-80);
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    .hero-kicker {
+      margin-top: 16px;
+      color: var(--ink-60);
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 32px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-meta li {
+      border: 1px solid var(--ink-10);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-80);
+      font-size: 14px;
+      line-height: 20px;
+      padding: 8px 12px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 12px 24px;
+      text-decoration: none;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .button-primary {
+      background: var(--base-950);
+      color: var(--white);
+    }
+
+    .button-primary:hover {
+      background: rgba(35, 24, 16, 0.9);
+    }
+
+    .button-secondary {
+      background: rgba(35, 24, 16, 0.1);
+      color: var(--base-950);
+    }
+
+    .button-secondary:hover {
+      background: rgba(35, 24, 16, 0.2);
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.42fr) minmax(0, 0.58fr);
+      gap: 64px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    .section-header p {
+      max-width: 560px;
+      color: var(--ink-80);
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      min-height: 240px;
+      border-radius: 12px;
+      background: var(--base-100);
+      border: 1px solid var(--ink-10);
+      padding: 32px;
+    }
+
+    .card-number {
+      color: var(--gold-600);
+      font-family: "Geist Mono", monospace;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .card p,
+    .timeline-card p,
+    .criteria li,
+    .fact-list li {
+      color: var(--ink-80);
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+    }
+
+    .band {
+      background: var(--base-100);
+      border-top: 1px solid var(--ink-10);
+      border-bottom: 1px solid var(--ink-10);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .timeline-card {
+      position: relative;
+      border-left: 1px solid var(--ink-20);
+      padding: 0 24px 0 32px;
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold-500);
+    }
+
+    .timeline-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 96px;
+      align-items: start;
+    }
+
+    .criteria,
+    .fact-list {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .criteria li,
+    .fact-list li {
+      border-top: 1px solid var(--ink-10);
+      padding-top: 16px;
+    }
+
+    .criteria strong,
+    .fact-list strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--base-950);
+      font-weight: 400;
+    }
+
+    .cta-section {
+      padding: 96px 0 128px;
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: minmax(0, 0.62fr) minmax(280px, 0.38fr);
+      gap: 64px;
+      align-items: center;
+      border-radius: 12px;
+      background: var(--base-950);
+      color: var(--white);
+      padding: 48px;
+    }
+
+    .cta-box h2 {
+      color: var(--white);
+      font-size: 44px;
+      line-height: 50px;
+    }
+
+    .cta-box p {
+      margin-top: 16px;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 18px;
+      line-height: 24px;
+    }
+
+    .cta-box .button-primary {
+      background: var(--white);
+      color: var(--base-950);
+    }
+
+    .cta-box .button-primary:hover {
+      background: #f2eee9;
+    }
+
+    .cta-box .button-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .cta-box .button-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    footer {
+      border-top: 1px solid var(--ink-10);
+      padding: 32px 0;
+      color: var(--ink-60);
+      font-size: 14px;
+    }
+
+    @media (max-width: 991px) {
+      .container {
+        width: min(100% - 64px, 1300px);
+      }
+
+      .section-header,
+      .two-col,
+      .cta-box {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .card-grid,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 60px;
+        line-height: 64px;
+      }
+
+      h2 {
+        font-size: 44px;
+        line-height: 50px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 32px, 1300px);
+      }
+
+      .hero {
+        padding: 64px 0 48px;
+      }
+
+      h1 {
+        font-size: 44px;
+        line-height: 50px;
+      }
+
+      h2,
+      .cta-box h2 {
+        font-size: 44px;
+        line-height: 50px;
+      }
+
+      .section,
+      .cta-section {
+        padding: 64px 0;
+      }
+
+      .card,
+      .cta-box {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="container nav" aria-label="Main navigation">
+      <a class="logo" href="#" aria-label="Valon Externship home">
+        <img src="assets/valon-brand/valon-logo-lockup-dark.svg" alt="Valon">
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-content">
+          <div>
+            <p class="eyebrow">For high school and college builders</p>
+            <h1>Valon Externship</h1>
+            <p class="hero-copy">
+              A selective three-day program inside Valon for high school and college students who already make things.
+            </p>
+            <p class="hero-kicker">
+              From July 8-10 in New York, participants will shadow Valon engineers, build on a scoped project, and learn what it takes to create software where data, money movement, and trust have to hold together.
+            </p>
+            <ul class="hero-meta" aria-label="Program details">
+              <li>July 8-10, 2026</li>
+              <li>New York City</li>
+              <li>High school and college students</li>
+              <li>Nominations and self-applications due June 19</li>
+            </ul>
+            <div class="cta-row">
+              <a class="button button-primary" href="#application-form">Nominate someone</a>
+              <a class="button button-secondary" href="#application-form">Apply yourself</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="program" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>A rare first look at Valon.</h2>
+            <p>
+              This is not a tour, a lecture series, or a resume line. It is a deliberately small invitation for students with unusual agency, technical curiosity, and proof that they already know how to make ideas real.
+            </p>
+          </div>
+
+          <div class="card-grid" aria-label="Program pillars">
+            <article class="card">
+              <div class="card-number">01</div>
+              <h3>See the system</h3>
+              <p>Get inside the operating system Valon is building for regulated finance, and learn why this work rewards people who can reason from first principles.</p>
+            </article>
+            <article class="card">
+              <div class="card-number">02</div>
+              <h3>Build with constraints</h3>
+              <p>Work with a mentor on a bounded project or simulation where correctness, explainability, and judgment matter as much as speed.</p>
+            </article>
+            <article class="card">
+              <div class="card-number">03</div>
+              <h3>Learn from the builders</h3>
+              <p>Spend time with the engineers and operators building Valon, then close with a demo, reflection, and dinner with the team.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section band">
+        <div class="container">
+          <div class="section-header">
+            <h2>Why this is different.</h2>
+            <p>
+              Valon is building the AI-native operating system for mortgage servicing. That means the work is technical, operational, and real: workflows, data, money movement, auditability, and AI agents all have to fit into one coherent system.
+            </p>
+          </div>
+
+          <div class="card-grid" aria-label="Externship experience">
+            <article class="card">
+              <div class="card-number">01</div>
+              <h3>Infrastructure with stakes</h3>
+              <p>Mortgage servicing touches homeowners, investors, operators, and regulators. Participants will see why correctness is not an academic preference here.</p>
+            </article>
+            <article class="card">
+              <div class="card-number">02</div>
+              <h3>Operational rigor</h3>
+              <p>They will learn how audit trails, reconciled data, and clear workflows make fast execution possible without breaking trust.</p>
+            </article>
+            <article class="card">
+              <div class="card-number">03</div>
+              <h3>AI with judgment</h3>
+              <p>They will explore how AI agents can help with complex work when decisions stay explainable, bounded, and reviewable.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="schedule" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Three days to shadow, build, and learn.</h2>
+            <p>
+              The agenda is designed around a simple promise: enough context to understand the company, enough hands-on work to make it real, and enough mentorship to leave with a sharper point of view.
+            </p>
+          </div>
+
+          <div class="timeline" aria-label="Three day agenda">
+            <article class="timeline-card">
+              <h3>Day 1: Get oriented, start building</h3>
+              <p>Meet the team, learn the domain and safety rules, choose a track, define the scoped project, and start building with a mentor.</p>
+            </article>
+            <article class="timeline-card">
+              <h3>Day 2: Shadow, learn, sprint</h3>
+              <p>Shadow engineers, join a lunch panel, work through a systems walkthrough, and use midpoint feedback to sharpen the project.</p>
+            </article>
+            <article class="timeline-card">
+              <h3>Day 3: Demo, reflect, stay close</h3>
+              <p>Polish the project, join a leadership AMA, share a short demo, and write what you learned and would explore next.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container two-col">
+          <div>
+            <p class="eyebrow">Who should apply</p>
+            <h2>Student builders with proof.</h2>
+            <p class="hero-copy">
+              We are looking for high school and college students who already stand out: curious, intense, and more interested in making things work than sounding impressive.
+            </p>
+          </div>
+          <ul class="criteria">
+            <li>
+              <strong>Evidence of shipping</strong>
+              Projects, writing, experiments, code, clubs, businesses, research, or anything else that shows you make things real.
+            </li>
+            <li>
+              <strong>Technical curiosity</strong>
+              You ask good questions, learn quickly, and are drawn to hard systems that reward precision.
+            </li>
+            <li>
+              <strong>Clear communication</strong>
+              You can explain what you built, what changed your mind, and where you got stuck.
+            </li>
+            <li>
+              <strong>Good judgment</strong>
+              You understand that trust, confidentiality, and rigor matter when software touches real-world systems.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="apply" class="cta-section">
+        <div class="container">
+          <div class="cta-box">
+            <div>
+              <h2>Nominate someone exceptional, or apply yourself.</h2>
+              <p>
+                We are building a deliberately small cohort. Nominations are encouraged, and students can nominate themselves. The strongest submissions are specific: what has this person built, what makes them unusually high-agency, and why would Valon stretch them in the right way?
+              </p>
+            </div>
+            <div class="cta-row">
+              <a id="application-form" class="button button-primary" href="#application-form" data-form-purpose="nomination" data-form-status="pending">Nominate someone</a>
+              <a class="button button-secondary" href="#application-form" data-form-purpose="self-application" data-form-status="pending">Apply yourself</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        Valon Externship. A three-day, in-person program for exceptional early builders.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
